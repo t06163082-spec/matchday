@@ -432,7 +432,7 @@ let best=null,bd=1e9;for(const p of P){if((p===B.kicker&&B.cd>0)||p.down>0)conti
  const r=gkOk?(B.shot?(p.dive>0?21:17):16):p.jump>0?12:p===B.target?13:11;if(d<r&&B.z<(gkOk?BAR+5:p.jump>0?17:9)&&d<bd){best=p;bd=d}}
 if(!best)return;const v=spd(B);
 if(best.jump>0&&B.shot&&best.team!==B.last){Object.assign(B,{vx:B.vx*-.25+(R()-.5)*2,vy:B.vy*.3+(R()-.5)*5,vz:2.2,shot:false,cd:10,kicker:best,last:best.team,spin:0});snd('kick',.7);snd('ooh');return}
-if(best.gk&&B.shot&&best.team!==B.last){if(B.rolled)return;B.rolled=true;const pc=clamp(1.4-v*.05,.2,.9)*S.gk[best.team]*(bd>14?.85:1)*(best.dive>0&&B.react>50?1.7:1),r=R();
+if(best.gk&&B.shot&&best.team!==B.last){if(B.rolled)return;B.rolled=true;const pc=clamp(1.4-v*.05,.2,.9)*S.gk[best.team]*(bd>14?.85:1)*(best.dive>0&&B.react>50?1.7:1)*clamp(1-Math.max(0,((B.kicker&&B.kicker.r)||80)-92)*.08,.42,1),r=R();
  if(r<pc){if(v>11&&R()<.3){Object.assign(B,{vx:(best.team?-1:1)*(2+R()*2.5),vy:(R()-.5)*6,vz:1.6,shot:false,cd:12,kicker:best,last:best.team,spin:0});best.rec=25;snd('kick',.6);snd('ooh')}else{gain(best);snd('kick',.4)}}else if(r<pc+.32){B.vx*=-.35;B.vy=B.vy*.4+(R()-.5)*7;B.shot=false;B.cd=10;B.kicker=best;B.last=best.team;snd('kick',.7);snd('ooh')}return}
 if(B.target&&best!==B.target){if(best.team===B.last&&v>3)return;if(best.team!==B.last&&v>8&&R()>.35)return}
 else if(v>11&&best.team!==B.last&&R()>.3)return;
