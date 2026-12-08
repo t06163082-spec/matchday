@@ -897,7 +897,7 @@ else if(has&&(p.skill>0||p.idle)){const mv=p.skill>0?p.mv:hIdle(p),k=p.skill>0?1
  handTo(hd);if((mv==='cross'||mv==='btl'||mv==='bb')&&k>.42)handTo(1-hd);else if(mv!=='spin'){ar[1-hd]=.9;ax[1-hd]=.95;fo[1-hd]=1.05}else{ar[1-hd]=.7;fo[1-hd]=1.2}}
 else if(p.skill>0){const k=1-p.skill/p.skD;lean=.35;th=[.7,.4];sh=[-1.2,-.7];ar=[.7,.7];ax=[.8,.8];roll=(p.skS||1)*.15*Math.sin(k*Math.PI)}
 else{const fx=Math.cos(p.dir),fy=Math.sin(p.dir),fwd=p.vx*fx+p.vy*fy,lat=-p.vx*fy+p.vy*fx;
- if(!offense&&!has){// normal on-ball stance: knees bent, back fairly straight, one hand up one hand out
+ if(!offense&&!has&&!(s>1.1&&(p.vx*Math.cos(p.dir)+p.vy*Math.sin(p.dir))>s*.6)){// normal on-ball stance: knees bent, back fairly straight, one hand up one hand out
   lean=.16;th=[.48,.48];sh=[-.92,-.92];const up=p.i%2?0:1;ar=[.35,.35];ar[up]=1.25;fo=[.45,.45];fo[up]=.35;ax=[.62,.62];ax[up]=.45;
   if(s>.25){m.ph+=s*.5;const sn=Math.sin(m.ph),a=Math.min(1,s/1.3);
    if(Math.abs(lat)>Math.abs(fwd)){th=[.48+sn*.16*a,.48-sn*.16*a];sh=[-.92-Math.max(0,sn)*.3*a,-.92-Math.max(0,-sn)*.3*a];bob=Math.abs(sn)*.25}
@@ -905,8 +905,12 @@ else{const fx=Math.cos(p.dir),fy=Math.sin(p.dir),fwd=p.vx*fx+p.vy*fy,lat=-p.vx*f
   else bob=Math.sin(h.ft*.12+p.i)*.12;
   const man=h.P.find(q=>q.team!==p.team&&q.i===p.i);if(man&&man.shootT>0&&hdist(man,p)<18){ar=[2.85,3];ax=[.25,.25];fo=[.05,.05];lean=.05}
   if(p.reachT>0){const k=p.reachT/12;ar[hd]=.7+k*.5;fo[hd]=.05;ax[hd]=.3;lean=.35;twist=sg*.3*k;kk=.55}}
- else{m.ph+=s*.3;const amp=Math.min(1,s/1.5),sn=Math.sin(m.ph),cs=Math.cos(m.ph);
-  if(s>.25){th=[sn*.85*amp+.05,-sn*.85*amp+.05];sh=[-(Math.max(0,cs)*1.4+.15)*amp,-(Math.max(0,-cs)*1.4+.15)*amp];ar=[-sn*amp*.75,sn*amp*.75];fo=[.8,.8];ax=[.15,.15];lean=.06+Math.min(.18,s*.08);bob=Math.abs(sn)*.35*amp}
+ else{// athletic run: long reach forward, high heel recovery, 90-degree arm pump, forward lean, hip/shoulder counter-rotation
+  m.ph+=s*.19;const amp=Math.min(1,s/1.4),sp=clamp((s-1.15)/.6,0,1),sn=Math.sin(m.ph),cs=Math.cos(m.ph),lf=x=>x>0?x*(.72+.32*sp):x*(.42+.16*sp);
+  if(s>.25){th=[(lf(sn)+.06)*amp,(lf(-sn)+.06)*amp];
+   sh=[-(.22+Math.max(0,cs)*(1.15+.75*sp)+Math.max(0,-sn)*.45*sp)*amp,-(.22+Math.max(0,-cs)*(1.15+.75*sp)+Math.max(0,sn)*.45*sp)*amp];
+   const as=(.5+.38*sp)*amp;ar=[-sn*as+.12,sn*as+.12];fo=[1.25+.3*sp+Math.max(0,-sn)*.35,1.25+.3*sp+Math.max(0,sn)*.35];ax=[.14,.14];
+   lean=.07+.15*sp*amp;twist=sn*.11*amp;roll=sn*.035*amp;bob=Math.abs(sn)*(.3+.35*sp)*amp}
   else bob=Math.sin(h.ft*.1+p.i)*.08;
   if(has){th=[th[0]+.45,th[1]+.45];sh=[sh[0]-.75,sh[1]-.75];lean+=.28;roll=sg*.08;handTo(hd);ar[1-hd]=.85;ax[1-hd]=.9;fo[1-hd]=.95}
   else if(offense&&s<.6){ar=[.6,.6];fo=[1.25,1.25];ax=[.2,.2]}}}
